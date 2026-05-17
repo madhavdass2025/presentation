@@ -1,4 +1,8 @@
 <?php
+function h($data) {
+    return htmlspecialchars($data, ENT_QUOTES, 'UTF-8');
+}
+
 function sanitize($data) {
     global $conn;
     return mysqli_real_escape_string($conn, trim($data));
@@ -32,5 +36,10 @@ function checkAuth($roles = []) {
 
 function formatCurrency($amount) {
     return '₹' . number_format($amount, 2);
+}
+
+// Compatibility with user snippet
+if (isLoggedIn() && !isset($_SESSION['user'])) {
+    $_SESSION['user'] = $_SESSION['username'];
 }
 ?>
